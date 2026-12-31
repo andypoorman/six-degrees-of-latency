@@ -1,6 +1,6 @@
 # Six Degrees of Latency 🥓
 
-Exploring graph databases, traversal algorithms, and performance trade-offs through the Six Degrees of Kevin Bacon problem.
+Exploring graph databases, traversal algorithms, and performance trade-offs through the [Six Degrees of Kevin Bacon](https://en.wikipedia.org/wiki/Six_Degrees_of_Kevin_Bacon).
 
 ## Overview
 
