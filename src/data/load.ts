@@ -12,7 +12,7 @@ const run = promisify(execFile);
 /** Uploads a built graph and waits for Neptune to load it. Uses the AWS CLI for credentials. */
 export async function loadGraph(graph: string, dir: string, profile?: string) {
   await access(dir).catch(() => {
-    throw new Error(`${dir} doesn't exist. Run data:fixture first.`);
+    throw new Error(`${dir} doesn't exist. Run data:build or data:fixture first.`);
   });
 
   const aws = async (...args: string[]) => {
