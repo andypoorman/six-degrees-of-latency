@@ -10,12 +10,13 @@ The goal is not simply to find the shortest path between two actors, but to unde
 
 ## Traversal Strategies
 
-| Strategy | Engine | Implementation |
-|---|---|---|
-| Variable-length path matching | Neptune Database | openCypher |
-| Breadth-first search | Neptune Database | TypeScript + openCypher |
-| Bidirectional BFS | Neptune Database | TypeScript + openCypher |
-| Native shortest-path search | Neptune Analytics | openCypher |
+| Strategy                      | Engine            | Implementation |
+|-------------------------------|-------------------|---|
+| Variable-length path matching | Neptune Database  | openCypher |
+| Breadth-first search          | Neptune Database  | TypeScript + openCypher |
+| Bidirectional BFS             | Neptune Database  | TypeScript + openCypher |
+| Native shortest-path search   | Neptune Analytics | openCypher |
+|                     | Neo4j?            |                |
 
 ## Benchmarking
 
@@ -44,7 +45,16 @@ Each strategy will be evaluated against identical datasets and workloads, measur
 
 The project will use publicly downloadable [IMDb datasets](https://datasets.imdbws.com/) to construct a graph of actors, movies, and their edge relationships.
 
-IMDb data is subject to its non-commercial licensing terms and is not distributed with this repository. The script will probably retrieve it
+IMDb data is subject to its non-commercial licensing terms and is not distributed with this repository. The script will probably retrieve it. Until then, a small hand-picked graph can be loaded instead:
+
+```bash
+npm run data:fixture                          # write a small hand-picked graph to data/graph/fixture
+npm run deploy -- --profile <profile>         # Neptune bills by the hour from here
+npm run data:load -- fixture --profile <profile>
+npm run destroy -- --profile <profile>        # deletes Neptune and the API, keeps the S3 bucket
+```
+
+Loading adds to whatever is already in the graph.
 
 ## Status
 

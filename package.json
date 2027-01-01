@@ -1,0 +1,39 @@
+{
+  "name": "six-degrees-of-latency",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "vite build && npm run build:lambdas",
+    "build:lambdas": "vite build --config vite.lambda.config.ts --mode api && vite build --config vite.lambda.config.ts --mode loader",
+    "start": "node dist/index.js",
+    "typecheck": "tsc",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "cdk": "cdk",
+    "synth": "cdk synth",
+    "diff": "cdk diff",
+    "deploy": "cdk deploy --all",
+    "destroy": "cdk destroy SixDegreesStateless SixDegreesStateful",
+    "data:fixture": "node src/data/cli.ts fixture",
+    "data:load": "node src/data/cli.ts load"
+  },
+  "dependencies": {
+    "@aws-sdk/client-neptunedata": "^3.1192.0",
+    "aws-cdk-lib": "^2.279.0",
+    "constructs": "^10.8.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.165",
+    "@types/node": "^24.19.5",
+    "aws-cdk": "^2.1151.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,40 @@
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+*.log
+
+# CDK: these can contain AWS account IDs, VPC/subnet IDs and endpoints
+cdk.out/
+cdk.context.json
+cdk-outputs*.json
+outputs.json
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+.aws/
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+credentials
+credentials.*
+*accessKeys*.csv
+*.local
+*.local.*
+
+# IMDb datasets (not redistributable)
+/data/
+*.tsv
+*.tsv.gz
+
+# Editor and OS
+.DS_Store
+.idea/
+.vscode/
+
+CLAUDE.md
