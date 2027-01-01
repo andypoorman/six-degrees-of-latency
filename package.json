@@ -19,6 +19,7 @@
     "diff": "cdk diff",
     "deploy": "cdk deploy --all",
     "destroy": "cdk destroy SixDegreesStateless SixDegreesStateful",
+    "data:build": "node src/data/cli.ts build",
     "data:fixture": "node src/data/cli.ts fixture",
     "data:load": "node src/data/cli.ts load"
   },
